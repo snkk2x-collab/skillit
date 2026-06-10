@@ -1,5 +1,37 @@
 # @skillit/client
 
+## 0.4.0
+
+### Minor Changes
+
+- [#78](https://github.com/pradeepmouli/skillit/pull/78) [`3589fc4`](https://github.com/pradeepmouli/skillit/commit/3589fc4609fc8ba5c2ba064dbd5b82aea7e5347d) Thanks [@pradeepmouli](https://github.com/pradeepmouli)! - `skillit init --source cli` now wires a postinstall script.
+  - After installing `@skillit/cli`, `init` writes a self-contained `skillit-postinstall.cjs` script to the project root and sets `scripts.postinstall` in `package.json` to `node ./skillit-postinstall.cjs`.
+  - The postinstall script replaces `npx <packageName>` with the bare binary name in all `skills/**/*.md` files, so globally-installed consumers get invocation examples that match their actual shell command.
+  - Skips wiring (with a warning) if `scripts.postinstall` is already set.
+  - New injectable `wirePostinstall` dep on `InitDeps` for testing.
+  - New `generatePostinstallScript()` export from `@skillit/client`.
+
+- [#76](https://github.com/pradeepmouli/skillit/pull/76) [`7d1596f`](https://github.com/pradeepmouli/skillit/commit/7d1596fa37a412f048253111a7618748ccefe67b) Thanks [@pradeepmouli](https://github.com/pradeepmouli)! - Add npx invocation mode for CLI skills on public packages.
+  - `skillit gen --source cli` now defaults to `npx <packageName>` as the invocation prefix for public packages that declare a `bin` field in `package.json` (mirrors `npm install -g` detection: `bin` present + not `"private": true`).
+  - Add `--invocation npx|global` flag to `skillit gen` to override the auto-detected mode.
+  - README sections (features, troubleshooting, quick start) are now included in generated CLI skills, with the bare binary name substituted by `npx <packageName>` in npx mode.
+  - New `applyNpxMode` / `resolveInvocationMode` helpers exported from `@skillit/cli`.
+  - New `PackageMetadata` fields: `fullPackageName`, `bin`, `isPrivate`.
+  - New `ExtractedSkill` field: `cliInvocationPrefix`.
+  - `CliRefineSource` and `CliRefineSourceOptions` support `invocationMode` override.
+
+- [#79](https://github.com/pradeepmouli/skillit/pull/79) [`3f93df0`](https://github.com/pradeepmouli/skillit/commit/3f93df0b14953b71399ba4afbc580e0ce1e769d0) Thanks [@pradeepmouli](https://github.com/pradeepmouli)! - Postinstall script now copies skills to `~/.claude/skills/` after rewriting invocations.
+
+  Global installs (`npm install -g <pkg>`) will have their skills available to Claude Code immediately after install, with no manual configuration.
+
+### Patch Changes
+
+- Updated dependencies [[`7d1596f`](https://github.com/pradeepmouli/skillit/commit/7d1596fa37a412f048253111a7618748ccefe67b)]:
+  - @skillit/core@2.1.0
+  - @skillit/cli@0.6.0
+  - @skillit/mcp@0.4.1
+  - @skillit/typedoc@1.2.1
+
 ## 0.3.1
 
 ### Patch Changes

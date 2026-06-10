@@ -1,5 +1,13 @@
 # @to-skills/target-fastmcp
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [[`7d1596f`](https://github.com/pradeepmouli/skillit/commit/7d1596fa37a412f048253111a7618748ccefe67b)]:
+  - @skillit/core@2.1.0
+  - @skillit/mcp@0.4.1
+
 ## 0.3.2
 
 ### Patch Changes

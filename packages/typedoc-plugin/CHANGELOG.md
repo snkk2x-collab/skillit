@@ -1,5 +1,12 @@
 # typedoc-plugin-to-skills
 
+## 1.4.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @skillit/typedoc@1.2.1
+
 ## 1.4.1
 
 ### Patch Changes
